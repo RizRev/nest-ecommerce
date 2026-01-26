@@ -12,15 +12,27 @@ import { MinioService } from './minio.service';
     {
       provide: 'MINIO_CLIENT',
       useFactory: () => {
+        const port = process.env.MINIO_PORT
+          ? parseInt(process.env.MINIO_PORT, 10)
+          : undefined;
+        const useSSL =
+          (process.env.MINIO_USE_SSL ?? 'false').toLowerCase() === 'true';
+
+        console.log('MinIO Config:', {
+          endPoint: process.env.MINIO_HOST,
+          port,
+          useSSL,
+        });
+
         return new Minio.Client({
           endPoint:
             process.env.MINIO_HOST! ||
             'minio-mww0s0oos04o0gg8k0k4w04c.194.31.53.73.sslip.io',
-          port: undefined,
-          useSSL:
-            (process.env.MINIO_USE_SSL ?? 'false').toLowerCase() === 'true',
+          port,
+          useSSL,
           accessKey: process.env.MINIO_ACCESS_KEY! || 'IajceRafe9iMI55o',
-          secretKey: process.env.MINIO_SECRET_KEY! || 'GBExKraXCpQZQThmB2u7Ki1KrRncw6C8',
+          secretKey:
+            process.env.MINIO_SECRET_KEY! || 'GBExKraXCpQZQThmB2u7Ki1KrRncw6C8',
         });
       },
     },
