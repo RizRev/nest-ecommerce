@@ -23,10 +23,8 @@ import { FilesController } from './file/file.controller';
       type: 'postgres',
       host: process.env.DB_HOST || '194.31.53.73',
       port: Number(process.env.DB_PORT || '5050'),
-      username: process.env.DB_USERNAME || 'ponyo',
-      password:
-        process.env.DB_PASSWORD ||
-        'hSE6tXXhJ6xomeeSdn4zFaaWOaqYjB8jCjzYaJZ31l9T0iWanoVW0vRt1VJxGDje',
+      username: process.env.DB_USERNAME || 'admin',
+      password: process.env.DB_PASSWORD || 'Qwerty123',
       database: process.env.DB_NAME || 'ecommerce',
       entities: [Product],
       synchronize: true, // dev only
