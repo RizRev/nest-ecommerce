@@ -402,3 +402,7 @@ Temporary Items
 dist
 .webpack
 .serverless/**/*.zip
+
+# env files (keep example)
+.env*
+!.env.example
