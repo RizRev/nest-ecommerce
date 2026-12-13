@@ -21,11 +21,11 @@ import { FilesController } from './file/file.controller';
     TestModuleCliModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: process.env.DB_HOST || '194.31.53.73',
-      port: Number(process.env.DB_PORT || '5050'),
-      username: process.env.DB_USERNAME || 'admin',
-      password: process.env.DB_PASSWORD || 'Qwerty123',
-      database: process.env.DB_NAME || 'ecommerce',
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT || '5432'),
+      username: process.env.DB_USERNAME,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
       entities: [Product],
       synchronize: true, // dev only
       // Opsi pool untuk driver `pg`
